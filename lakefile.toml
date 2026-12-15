@@ -1,6 +1,6 @@
 name = "proof_ws"
 version = "0.1.0"
-defaultTargets = ["Defs", "GaussBasic", "Probe", "SubspaceCounting", "TriangularPositivity", "Solution"]
+defaultTargets = ["Defs", "GaussBasic", "SubspaceCounting", "TriangularPositivity", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -19,10 +19,6 @@ roots = ["Defs"]
 [[lean_lib]]
 name = "GaussBasic"
 roots = ["GaussBasic"]
-
-[[lean_lib]]
-name = "Probe"
-roots = ["Probe"]
 
 [[lean_lib]]
 name = "SubspaceCounting"

@@ -1,5 +1,7 @@
 # Minimum Support of Low-Degree Boolean Functions on Grassmann Graphs
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/filmus-ihringer-2612-11396-ia8ac0632/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/filmus-ihringer-2612-11396-ia8ac0632/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25106897](https://doi.org/10.5281/zenodo.25106897)  
 **Source Problem:** [arXiv:2612.11396](https://arxiv.org/abs/2612.11396)  
