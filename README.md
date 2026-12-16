@@ -7,11 +7,17 @@
 **Source Problem:** [arXiv:2612.11396](https://arxiv.org/abs/2612.11396)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/filmus-ihringer-2612-11396-ia8ac0632/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/filmus-ihringer-2612-11396-ia8ac0632/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.25106897)
+
 We prove a conjecture of Yuval Filmus and Ferdinand Ihringer (arXiv:2612.11396, Section 7), originating in Remark 4.5 of Kiermaier, Mannaert, and Wassermann (2025), showing that the minimum support size m_q(n, k, d) of a nonempty Boolean function of degree at most d on the Grassmann graph J_q(n, k) equals the Gaussian binomial coefficient [n - d choose k - d]_q for every prime power q >= 2 and all integers n >= 2k >= 0 and 0 <= d <= k. In fact, we establish the sharp l_1/l_infinity bound sum_{Y in Omega_k(V)} f(Y) >= [n - d choose k - d]_q max_X f(X) for every nonnegative real function f of degree at most d, together with a self-contained d-intersecting equality criterion that classifies all minimizing Boolean families via the Complete Intersection Theorem for Vector Spaces of Frankl-Wilson (1986) and Tanaka (2006). The proof constructs the unique Stab_{GL(n, q)}(X)-invariant fractional q-Steiner dual certificate pinned at X, whose tail weights solve a d x d upper-triangular linear system proved strictly positive via a division-free adjacent-row Gaussian absorption identity.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
-- **Size.** 7 Lean modules (2,018 lines total), including the 148-line standalone specification [`Challenge.lean`](Challenge.lean).
+- **Size.** 6 Lean modules (2,014 lines total), including the 148-line standalone specification [`Challenge.lean`](Challenge.lean).
 
 ## What is proved
 
@@ -52,7 +58,7 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 | check | result |
 |---|---|
 | Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
-| Static anti-cheating scan | PASS (`files=7 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
+| Static anti-cheating scan | PASS (`files=6 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `cf21d8fcaaef67dc…`, `Defs.lean` `384b1b769f5ea896…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
 | GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
 | Companion computational sanity check | PASS — [`scripts/verify_alt.py`](scripts/verify_alt.py) (finite/numerical checks accompanying the paper proof, not a formal proof; Python 3 standard library only). |
@@ -83,7 +89,7 @@ python3 scripts/verify_alt.py
 | [`Challenge.lean`](Challenge.lean) | **Trusted specification** (standalone problem definitions, sanity anchors, and target theorem) |
 | [`Defs.lean`](Defs.lean) | Shared definitions imported by proof modules (matching the definitions in `Challenge.lean`) |
 | [`Solution.lean`](Solution.lean) | Top-level Lean 4 proof assembly |
-| [`GaussBasic.lean`](GaussBasic.lean), [`Probe.lean`](Probe.lean), [`SubspaceCounting.lean`](SubspaceCounting.lean), [`TriangularPositivity.lean`](TriangularPositivity.lean) | Supporting Lean 4 proof modules |
+| [`GaussBasic.lean`](GaussBasic.lean), [`SubspaceCounting.lean`](SubspaceCounting.lean), [`TriangularPositivity.lean`](TriangularPositivity.lean) | Supporting Lean 4 proof modules |
 | [`comparator.json`](comparator.json) | Comparator target declarations and permitted axiom list |
 | [`formalization.yaml`](formalization.yaml) | Machine-readable formalization metadata (Palomar / Mathlib initiative schema v0.4) |
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean toolchain and Mathlib dependency versions |
