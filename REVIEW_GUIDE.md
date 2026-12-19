@@ -2,6 +2,7 @@
 
 This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
+- **Palomar Registry (Lean-verified):** [PALOMAR-2026-12-19-000220](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000220&version=1)
 - **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.25106897](https://doi.org/10.5281/zenodo.25106897)
 - **Source problem:** [arXiv:2612.11396](https://arxiv.org/abs/2612.11396)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
@@ -202,22 +203,22 @@ end GrassmannMinSupport
 
 Defs.lean defines Gaussian binomial coefficients, k-subspaces of F_q^n, d-pencils, degree-<= d functions, minNonemptySupportSize, and ConjectureStatement. GaussBasic.lean proves the Gaussian absorption identity, basis-counting product identity, and diagonal positivity of tailCount (C_{r, s}). TriangularPositivity.lean constructs tailWeight by back-substitution and proves strict positivity via the adjacent-row natural-number identity, step-1 diagonal dominance, and 2 x 2 total positivity. SubspaceCounting.lean establishes |Omega_k(V)|, |S_A|, and the slice count C_{r, s} by zero-quotient tuple double counting, and Solution.lean assembles the pinned dual certificate h_X to prove the exact dual identity, Theorem 1(1)–(3), and main_target.
 
-Total Lean source: **7 modules** (**2,018 lines**).
+Total Lean source: **6 modules** (**2,014 lines**).
 
 | module | lines | key declarations / role |
 |---|---:|---|
 | [`Challenge.lean`](Challenge.lean) | 148 | Challenge: Minimum Support Size of Low-Degree Boolean Functions on Grassmann Graphs — `gaussBinom` (L56), `SubspaceOfDim` (L63), `pencil` (L69), `charFun` (L75), `HasDegreeLe` (L83), `minNonemptySupportSize` (L89), +8 more |
 | [`Defs.lean`](Defs.lean) | 101 | Minimum Support Size of Low-Degree Boolean Functions on Grassmann Graphs — `gaussBinom` (L55), `SubspaceOfDim` (L62), `pencil` (L68), `charFun` (L74), `HasDegreeLe` (L82), `minNonemptySupportSize` (L88), +1 more |
 | [`GaussBasic.lean`](GaussBasic.lean) | 276 | GaussBasic: Arithmetic of Gaussian Binomial Coefficients — `gaussBinom_zero_right` (L31), `gaussBinom_succ_succ` (L35), `gaussBinom_eq_zero_of_lt` (L40), `gaussBinom_self` (L56), `gaussBinom_pos` (L64), `gaussBinom_absorption` (L178), +3 more |
-| [`Probe.lean`](Probe.lean) | 4 | `probe_x` (L4) |
 | [`Solution.lean`](Solution.lean) | 407 | Solution: Minimum Support of Low-Degree Boolean Functions on Grassmann Graphs — `tailPart` (L50), `dualCert_identity` (L190), `nonneg_sum_ge_gaussBinom_mul` (L259), `min_support_d_intersecting` (L295), `conjecture_holds` (L351), `answer` (L400), +1 more |
 | [`SubspaceCounting.lean`](SubspaceCounting.lean) | 638 | SubspaceCounting: Zero-Quotient Subspace-Intersection Counting — `card_subspaceOfDim` (L397), `exists_subspaceOfDim` (L415), `card_star` (L424), `card_tail_slice` (L448) |
 | [`TriangularPositivity.lean`](TriangularPositivity.lean) | 444 | TriangularPositivity: Division-Free Positivity of the Dual Incidence System — `tailWeightStep` (L237), `tailWeight` (L260), `tailWeight_sum_eq_one` (L432), `tailWeight_pos` (L439) |
 
 ## 4. Verification checks and anti-cheating scan
 
-- **Static forbidden-token scan:** `files=7 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
+- **Static forbidden-token scan:** `files=6 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
+- **Palomar Registry:** Independently verified and registered as [`PALOMAR-2026-12-19-000220`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000220&version=1).
 - **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (Python 3 standard library only) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
 - **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`56a005855e`), `plausible` (`dfa4f38190`), `LeanSearchClient` (`d6b4c7be5b`), `importGraph` (`a41f0e9a4d`), `proofwidgets` (`df72b022e5`), `aesop` (`4a174c490d`), `Qq` (`dce0ad79c4`), `batteries` (`66e469188f`), `Cli` (`c24fe6078c`)

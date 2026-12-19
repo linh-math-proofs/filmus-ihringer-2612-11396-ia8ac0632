@@ -10,12 +10,15 @@ authors:
 abstract: "We prove a conjecture of Yuval Filmus and Ferdinand Ihringer (arXiv:2612.11396, Section 7), originating in Remark 4.5 of Kiermaier, Mannaert, and Wassermann (2025), showing that the minimum support size m_q(n, k, d) of a nonempty Boolean function of degree at most d on the Grassmann graph J_q(n, k) equals the Gaussian binomial coefficient [n - d choose k - d]_q for every prime power q >= 2 and all integers n >= 2k >= 0 and 0 <= d <= k. In fact, we establish the sharp l_1/l_infinity bound sum_Y in Omega_k(V) f(Y) >= [n - d choose k - d]_q max_X f(X) for every nonnegative real function f of degree at most d, together with a self-contained d-intersecting equality criterion that classifies all minimizing Boolean families via the Complete Intersection Theorem for Vector Spaces of Frankl-Wilson (1986) and Tanaka (2006). The proof constructs the unique Stab_GL(n, q)(X)-invariant fractional q-Steiner dual certificate pinned at X, whose tail weights solve a d x d upper-triangular linear system proved strictly positive via a division-free adjacent-row Gaussian absorption identity."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/filmus-ihringer-2612-11396-ia8ac0632"
-date-released: "2026-12-11"
+date-released: "2026-12-19"
 doi: "10.5281/zenodo.25106897"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25106897"
     description: "Zenodo Concept DOI (always resolves to the latest version)"
+  - type: url
+    value: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000220&version=1"
+    description: "Palomar Registry of Lean-verified mathematics (PALOMAR-2026-12-19-000220)"
 keywords:
   - "mathematics"
   - "Lean 4"

@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,
+  pdftitle={Overview: Minimum Support of Low-Degree Boolean Functions on Grassmann Graphs},
+  pdfauthor={Linh V. H. Le}]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\qbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\one}{\mathbf{1}}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Minimum Support of Low-Degree Boolean Functions on Grassmann Graphs}\\[3pt]
+{\small Overview of the Research Note \quad$\cdot$\quad Linh V. H. Le (\texttt{vhlinhle@gmail.com})}
+\end{center}
+
+\vspace{1pt}
+\hrule
+\vspace{4.5pt}
+
+\textbf{Main Result.}
+For $V = \F_q^n$ ($q \ge 2$ a prime power), let $\Omega_k(V)$ be the set of $k$-subspaces of $V$. A function $f : \Omega_k(V) \to \R$ has \emph{degree at most~$d$} if it lies in $\operatorname{Im}_{\R}(C^n_{kd})$, the span of the $d$-subspace star indicators $[A]$ of $\{Y \in \Omega_k(V) : A \le Y\}$. Answering Kiermaier, Mannaert, and Wassermann (2025, Remark~4.5) and settling the conjecture of Filmus and Ihringer (\texttt{arXiv:2612.11396}, Section~7) for all $n \ge 2k \ge 0$ and $0 \le d \le k$, we prove the sharp $\ell_1/\ell_\infty$ bound for nonnegative functions of degree at most~$d$:
+\[
+\sum_{Y \in \Omega_k(V)} f(Y) \;\ge\; \qbin{n-d}{k-d} \max_{X \in \Omega_k(V)} f(X).
+\]
+Setting $f = \one_S$ yields the exact minimum support $m_q(n,k,d) = \qbin{n-d}{k-d}$ of any nonempty Boolean family $S \subseteq \Omega_k(V)$ of degree at most~$d$, attained by $d$-subspace stars. For $1 \le d \le k$, every minimizer is $d$-intersecting, classifying all minimizers via the Complete Intersection Theorem for Vector Spaces (Frankl--Wilson 1986; Tanaka 2006) as $d$-subspace stars (plus codimension-$d$ stars when $n = 2k$).
+
+\textbf{Prior Barriers.}
+Equality was known for $d = 1$ (Blokhuis--De Boeck--D'haeseleer 2019, Lemma~4.1), when the signed-design divisibility bound of Kiermaier--Mannaert--Wassermann (2025, Theorem~4.7) satisfies $\gcd_{0 \le i \le d} \qbin{n-i}{k-i} = \qbin{n-d}{k-d}$ (missing cases like $93 < 651$ at $(q,n,k,d) = (2,8,4,2)$), and asymptotically for large $k, n-k$ via hypercontractivity and density Hales--Jewett (Filmus--Ihringer 2026, Theorem~1.8). Because the set-system analog ($q = 1$) fails at $m_1(6,3,2) = 2 < \binom{4}{1}$, any general proof must use $q \ge 2$ sharply.
+
+\textbf{Key Mechanism: Fractional $q$-Steiner Duality.}
+For $1 \le d < k$ and $X \in \Omega_k(V)$, we replace signed integral $d$-designs with a nonnegative $\operatorname{Stab}_{\mathrm{GL}(n,q)}(X)$-invariant weight vector $h_X = \one_{\{X\}} + g_X$, where $g_X(Y) = w_{\dim(X \cap Y)}$ for $\dim(X \cap Y) < d$ (and $0$ otherwise), satisfying $\langle h_X, [A] \rangle = 1$ for every $A \in \Omega_d(V)$. Comparing $h_X$ with $M^{-1}\one$ ($M = \qbin{n-d}{k-d}$) on $\operatorname{Im}_{\R}(C^n_{kd})$ yields
+\[
+\frac{1}{M}\sum_{Y \in \Omega_k(V)} f(Y)
+\;=\; f(X) \;+\; \sum_{\dim(X \cap Y) < d} w_{\dim(X \cap Y)}\, f(Y)
+\qquad \bigl(f \in \operatorname{Im}_{\R}(C^n_{kd})\bigr).
+\]
+For $A \in \Omega_d(V)$ with $r = \dim(A \cap X) < d$, let $C_{r,s} = |\{Y \in \Omega_k(V) : A \le Y,\ \dim(X \cap Y) = s\}|$; stabilizer invariance reduces $\langle h_X, [A] \rangle = 1$ to the $d \times d$ upper-triangular system $\sum_{s=r}^{d-1} C_{r,s} w_s = 1$. The weights $w_r(q)$ admit no single Gaussian-binomial product formula: at $(n,k,d) = (6,3,2)$, \mbox{$w_0(q) = (q^3 - q - 1)/(q^5(q+1))$} already turns negative at $q=1$. Instead, a single Gaussian absorption identity gives step-$1$ diagonal dominance ($C_{r,r+1} < C_{r+1,r+1}$) and $2 \times 2$ total positivity ($C_{r,s}C_{r+1,r+1} \le C_{r,r+1}C_{r+1,s}$). Eliminating $w_{r+1}$ between rows $r$ and $r+1$ then preserves $w_r > 0$ by backward induction, forcing both the bound and the $d$-intersecting equality criterion.
+
+\vspace{1pt}
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw=black!75, rounded corners=3pt, fill=black!3,
+              align=center, font=\footnotesize, inner sep=4pt, minimum height=1.15cm},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, black!75}
+]
+\node[box, text width=3.25cm] (b1) {\textbf{Slice Counts $C_{r,s}$}\\Lemma~2.2(i) of\\Filmus--Ihringer};
+\node[box, text width=4.05cm, right=0.4cm of b1] (b2) {\textbf{Gaussian Absorption}\\$C_{r,r+1} < C_{r+1,r+1}$ \&\\$2\times 2$ total positivity ($q \ge 2$)};
+\node[box, text width=3.15cm, right=0.4cm of b2] (b3) {\textbf{Positive Weights}\\Eliminate $w_{r+1}$:\\$w_r > 0$ ($0 \le r < d$)};
+\node[box, text width=3.45cm, right=0.4cm of b3] (b4) {\textbf{Dual Identity}\\$h_X = \one_{\{X\}} + g_X \ge 0$\\$\Rightarrow m_q = \qbin{n-d}{k-d}$ \& EKR};
+\draw[arr] (b1) -- (b2);
+\draw[arr] (b2) -- (b3);
+\draw[arr] (b3) -- (b4);
+\end{tikzpicture}
+\end{center}
+\vspace{1pt}
+
+\textbf{Scope and Verification Boundary.}
+The proof is elementary, self-contained, and computer-free for every prime power $q \ge 2$, $n \ge 2k \ge 0$, and $0 \le d \le k$ (and $n < 2k$ via orthogonal-complement duality). Theorem~1---including the $\ell_1/\ell_\infty$ inequality, $m_q(n,k,d) = \qbin{n-d}{k-d}$, and the $d$-intersecting equality criterion---is checked in Lean using only standard axioms; the archived proof is available at \mbox{\url{https://doi.org/10.5281/zenodo.25106897}}. Only the minimizer classification (Corollary~2) imports an external result: the Complete Intersection Theorem for Vector Spaces (Frankl--Wilson 1986; Tanaka 2006). Palomar Registry: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000220&version=1}{\texttt{PALOMAR-2026-12-19-000220}}.
+
+\end{document}
